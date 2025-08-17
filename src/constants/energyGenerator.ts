@@ -1,3 +1,9 @@
+/**
+ * @description Defines the upgrade information for the energy generator at each level.
+ * @property {number} coinCost - The cost in coins to upgrade to this level.
+ * @property {number} time - The time in milliseconds required for the upgrade.
+ * @property {number} maxPanels - The maximum number of panels allowed at this level.
+ */
 export const ENERGY_GENERATOR_UPGRADE_INFO: ENERGY_GENERATOR_UPGRADE_INFO_TYPE =
   {
     1: {
@@ -52,15 +58,32 @@ export const ENERGY_GENERATOR_UPGRADE_INFO: ENERGY_GENERATOR_UPGRADE_INFO_TYPE =
     },
   };
 
-export const MAX_ENERGY_GENERATION_RATE = 60; //TODO: may be updated later
+/**
+ * @description The maximum rate at which energy can be generated.
+ * @todo This value may be updated later.
+ */
+export const MAX_ENERGY_GENERATION_RATE = 60;
 
+/**
+ * @description The cost in coins for each additional energy panel.
+ */
 export const ENERGY_GENERATOR_COST_PER_PANEL = 400000;
 
+/**
+ * @description The increase in energy generation per panel.
+ */
 export const ENERGY_GENERATOR_INCREASE_PER_PANEL = 0.2;
 
+/**
+ * @description The maximum level the energy generator can be upgraded to.
+ */
 export const ENERGY_GENERATOR_MAX_LEVEL = 10;
 
 // types
+
+/**
+ * @description Defines the possible levels for the energy generator.
+ */
 export type ENERGY_GENERATOR_LEVELS_TYPE =
   | 1
   | 2
@@ -73,6 +96,10 @@ export type ENERGY_GENERATOR_LEVELS_TYPE =
   | 9
   | 10;
 
+/**
+ * @description Defines the structure of the energy generator upgrade information.
+ * The keys are the energy generator levels.
+ */
 export type ENERGY_GENERATOR_UPGRADE_INFO_TYPE = {
   [K in ENERGY_GENERATOR_LEVELS_TYPE]: {
     coinCost: number;

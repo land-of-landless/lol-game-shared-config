@@ -1,16 +1,39 @@
+/**
+ * @description The maximum number of miners a player can have.
+ */
 export const MAX_MINER_COUNT = 3;
 
+/**
+ * @description The maximum level each miner can be upgraded to.
+ */
 export const MINE_MAX_LEVEL_PER_MINER = 10;
+
+/**
+ * @description The base rate of mineral generation for a miner.
+ */
 export const MINE_GENERATION_BASE_RATE = 10;
+
+/**
+ * @description The increase in mineral generation rate per level for a miner.
+ */
 export const MINE_GENERATION_RATE_INCREASE_PER_LEVEL = 10;
 
-// minerals explores can bring + mined in miner units
+/**
+ * @description The maximum possible mineral generation rate, combining minerals from explorers and miners.
+ * @todo Update this when the maximum number of explorers is finalized.
+ */
 export const MINE_MAX_MINERAL_GENERATION_RATE =
   20 * 20 + // TODO: update this when you have accurate number of max explorers
   MAX_MINER_COUNT *
     (MINE_GENERATION_BASE_RATE +
       (MINE_MAX_LEVEL_PER_MINER - 1) * MINE_GENERATION_RATE_INCREASE_PER_LEVEL);
 
+/**
+ * @description Defines the upgrade information for the mine at each level.
+ * @property {number} coinCost - The cost in coins to upgrade to this level.
+ * @property {number} energyGenerationRate - The energy generation rate at this level.
+ * @property {number} time - The time in milliseconds required for the upgrade.
+ */
 export const MINE_UPGRADE_INFO: MINE_UPGRADE_INFO_TYPE = {
   1: {
     coinCost: 25000,
@@ -66,8 +89,16 @@ export const MINE_UPGRADE_INFO: MINE_UPGRADE_INFO_TYPE = {
 // input validation
 
 // types
+
+/**
+ * @description Defines the possible levels for a mine upgrade.
+ */
 export type MINE_UPGRADE_LEVEL_TYPE = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
+/**
+ * @description Defines the structure of the mine upgrade information.
+ * The keys are the mine upgrade levels.
+ */
 export type MINE_UPGRADE_INFO_TYPE = {
   [K in MINE_UPGRADE_LEVEL_TYPE]: {
     coinCost: number;
@@ -76,4 +107,7 @@ export type MINE_UPGRADE_INFO_TYPE = {
   };
 };
 
+/**
+ * @description Defines the possible IDs for miners.
+ */
 export type MINE_MINER_ID_TYPE = 0 | 1 | 2;
