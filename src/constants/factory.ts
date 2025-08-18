@@ -1,3 +1,7 @@
+/**
+ * @description Defines the minimum level required to unlock each factory building pad.
+ * @property {number} minLevel - The minimum factory level required to unlock the pad.
+ */
 export const FACTORY_BUILDING_PADS = {
   pad1: {
     minLevel: 1,
@@ -10,6 +14,11 @@ export const FACTORY_BUILDING_PADS = {
   },
 };
 
+/**
+ * @description Defines the upgrade information for the factory at each level.
+ * @property {number} coinCost - The cost in coins to upgrade to this level.
+ * @property {number} time - The time in milliseconds required for the upgrade.
+ */
 export const FACTORY_UPGRADE_INFO: {
   [key in FACTORY_LEVELS_INDEX]: {
     coinCost: number;
@@ -58,6 +67,12 @@ export const FACTORY_UPGRADE_INFO: {
   },
 };
 
+/**
+ * @description Defines the cost and time required to build each factory item.
+ * @property {number} coinCost - The cost in coins to build the item.
+ * @property {number} mineralCost - The cost in minerals to build the item.
+ * @property {number} time - The time in milliseconds required to build the item.
+ */
 export const FACTORY_ITEMS_COST_INFO: {
   [key in Factory_Item_Type]: {
     coinCost: number;
@@ -102,13 +117,19 @@ export const FACTORY_ITEMS_COST_INFO: {
   },
 };
 
-// max level of Factory
+/**
+ * @description The maximum level the factory can be upgraded to.
+ */
 export const FACTORY_MAX_LEVEL = 10;
 
-// max level of Building Pads
+/**
+ * @description The maximum number of building pads available in the factory.
+ */
 export const FACTORY_MAX_BUILDING_PADS = 3;
 
-// input validation
+/**
+ * @description An array of valid factory item types for input validation.
+ */
 export const buildItemInputs: Factory_Item_Type[] = [
   'rocket',
   'spaceship',
@@ -119,13 +140,23 @@ export const buildItemInputs: Factory_Item_Type[] = [
   'cyborg',
 ];
 
+/**
+ * @description An array of valid secondary build item indices for input validation.
+ */
 export const SecondaryBuildItemInputs: FACTORY_SECONDARY_Item_INDEX_Type[] = [
   0, 1, 2, 3, 4, 5, 6, 7, 8, 9,
 ];
 
+/**
+ * @description An array of valid pad IDs for input validation.
+ */
 export const padIdInputs: padIdType[] = [0, 1, 2];
 
 // types
+
+/**
+ * @description Defines the possible types of items that can be built in the factory.
+ */
 export type Factory_Item_Type =
   | 'rocket'
   | 'spaceship'
@@ -135,6 +166,9 @@ export type Factory_Item_Type =
   | 'astroidDigger'
   | 'cyborg';
 
+/**
+ * @description Defines the possible indices for secondary factory items.
+ */
 export type FACTORY_SECONDARY_Item_INDEX_Type =
   | 0
   | 1
@@ -147,6 +181,12 @@ export type FACTORY_SECONDARY_Item_INDEX_Type =
   | 8
   | 9;
 
+/**
+ * @description Defines the possible IDs for factory building pads.
+ */
 export type padIdType = 0 | 1 | 2;
 
+/**
+ * @description Defines the possible levels for the factory.
+ */
 export type FACTORY_LEVELS_INDEX = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;

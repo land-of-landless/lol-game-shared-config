@@ -1,3 +1,7 @@
+/**
+ * @description Defines the time in milliseconds required to open a loot box of a certain type.
+ * The keys represent the type of the loot box.
+ */
 export const LOOT_BOX_TIME_TO_OPEN = {
   1: 1 * 60 * 60 * 1000,
   2: 2 * 60 * 60 * 1000,
@@ -5,6 +9,14 @@ export const LOOT_BOX_TIME_TO_OPEN = {
   4: 18 * 60 * 60 * 1000,
 };
 
+/**
+ * @description Defines the base rewards given to a player.
+ * @property {number} coins - The base number of coins.
+ * @property {number} gems - The base number of gems.
+ * @property {number} xp - The base amount of experience points.
+ * @property {number} tickets - The base number of tickets.
+ * @property {number} lootBoxKeys - The base number of loot box keys.
+ */
 export const BASE_REWARDS = {
   coins: 25000,
   gems: 8,
@@ -13,6 +25,10 @@ export const BASE_REWARDS = {
   lootBoxKeys: 0,
 };
 
+/**
+ * @description An array representing the experience points required for each level.
+ * The index of the array corresponds to the level number (starting from level 1).
+ */
 export const XP_PER_LEVEL = [
   150, 352, 608, 919, 1286, 1711, 2195, 2739, 3345, 4015, 4749, 5549, 6417,
   7354, 8361, 9440, 10592, 11818, 13120, 14500, 15958, 17496, 19116, 20819,
@@ -21,8 +37,14 @@ export const XP_PER_LEVEL = [
   86083, 90195, 94425, 100000,
 ];
 
+/**
+ * @description The number of gems awarded per minute.
+ */
 export const gemsPerMinute = 1;
 
+/**
+ * @description A list of names for LOL Soldiers.
+ */
 export const lolSoldierNames: string[] = [
   'Jaxx Nebula',
   'Kael Nova',
@@ -178,11 +200,16 @@ export const lolSoldierNames: string[] = [
   'Rhys Warrior', // 200
 ];
 
+/**
+ * @description A list of available profile picture IDs for LOL Soldiers.
+ */
 export const lolSoldierProfilePics: number[] = [
   1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
 ];
 
-// input validation
+/**
+ * @description An array of valid loot box operations for input validation.
+ */
 export const lootBoxOperationInputs = [
   'start',
   'end',
@@ -191,6 +218,10 @@ export const lootBoxOperationInputs = [
 ];
 
 // type
+
+/**
+ * @description Defines the possible operations that can be performed on a loot box.
+ */
 export type LootBox_Operation_Type =
   | 'start'
   | 'end'

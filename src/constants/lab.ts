@@ -1,5 +1,10 @@
 import type { Factory_Item_Type } from './factory.js';
 
+/**
+ * @description Defines the upgrade information for the lab at each level.
+ * @property {number} coinCost - The cost in coins to upgrade to this level.
+ * @property {number} time - The time in milliseconds required for the upgrade.
+ */
 export const LAB_UPGRADE_INFO = {
   1: {
     coinCost: 25000,
@@ -43,6 +48,16 @@ export const LAB_UPGRADE_INFO = {
   },
 };
 
+/**
+ * @description Defines the upgrade information for various lab items and technologies.
+ * @property CostsForSteps - The cost in coins and minerals for each upgrade step.
+ * @property {object} factoryTech - Information about factory technology upgrades.
+ * @property {object} energyGeneratorTech - Information about energy generator technology upgrades.
+ * @property {object} rocketTech - Information about rocket technology upgrades.
+ * @property {object} miningTech - Information about mining technology upgrades.
+ * @property {object} generalTech - Information about general technology upgrades.
+ * @property {object} portalTech - Information about portal technology upgrades.
+ */
 export const LAB_ITEMS_UPGRADE_INFO: {
   CostsForSteps: {
     [key: number]: {
@@ -124,7 +139,11 @@ export const LAB_ITEMS_UPGRADE_INFO: {
   },
 };
 
-// TODO: update if needed
+/**
+ * @description Defines the minimum technology level required to build factory items.
+ * @property {number} minTechToBuild - The minimum technology level required to build the item.
+ * @todo update if needed
+ */
 export const LAB_FACTORY_ITEMS_UPGRADE_INFO: {
   [K in Factory_Item_Type]: {
     minTechToBuild: number;
@@ -153,10 +172,14 @@ export const LAB_FACTORY_ITEMS_UPGRADE_INFO: {
   },
 };
 
-// max level of lab
+/**
+ * @description The maximum level the lab can be upgraded to.
+ */
 export const LAB_MAX_LEVEL = 10;
 
-// input validation
+/**
+ * @description An array of valid lab upgrade items for input validation.
+ */
 export const LAB_Upgrade_Item_Inputs: LAB_UPGRADE_ITEM_TYPE[] = [
   'factoryTech',
   'energyGeneratorTech',
@@ -167,6 +190,10 @@ export const LAB_Upgrade_Item_Inputs: LAB_UPGRADE_ITEM_TYPE[] = [
 ];
 
 // types
+
+/**
+ * @description Defines the possible types of items that can be upgraded in the lab.
+ */
 export type LAB_UPGRADE_ITEM_TYPE =
   | 'factoryTech'
   | 'energyGeneratorTech'
@@ -175,6 +202,12 @@ export type LAB_UPGRADE_ITEM_TYPE =
   | 'generalTech'
   | 'portalTech';
 
+/**
+ * @description Defines the possible step indices for lab upgrades.
+ */
 export type LAB_STEP_INDEX_TYPE = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
 
+/**
+ * @description Defines the possible level indices for the lab.
+ */
 export type LAB_LEVEL_INDEX_TYPE = 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10;
